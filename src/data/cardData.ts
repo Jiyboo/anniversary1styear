@@ -2,104 +2,104 @@ import { CardData } from '../types';
 
 /**
  * ==============================================================================
- * 🥂 FOREVERCARD — MASTER CONFIGURATION FILE (1-YEAR ANNIVERSARY EDITION)
+ * FOREVERCARD — BERKAS KONFIGURASI UTAMA (EDISI ANNIVERSARY 1 TAHUN)
  * ==============================================================================
- * All text, names, dates, photos, quiz questions, and romantic letter paragraphs
- * are configured in this SINGLE file.
+ * Seluruh teks, nama, tanggal, foto, pertanyaan kuis, dan paragraf surat cinta
+ * dikonfigurasi di dalam SATU berkas ini.
  *
- * Customize your anniversary card:
- * 1. Change recipientName and senderName
- * 2. Set daysTogether and anniversaryDate
- * 3. Update timeline photos and milestone labels
- * 4. Adjust relationship anniversary quiz questions
- * 5. Personalize the final 1-year anniversary letter paragraphs
+ * Panduan penyesuaian kartu anniversary:
+ * 1. Ubah recipientName dan senderName
+ * 2. Atur daysTogether dan anniversaryDate
+ * 3. Perbarui foto linimasa dan label pencapaian
+ * 4. Sesuaikan pertanyaan kuis anniversary hubungan
+ * 5. Personalisasikan paragraf surat anniversary 1 tahun di bagian akhir
  *
- * Everything in the app updates automatically from here!
+ * Seluruh konten di aplikasi akan diperbarui secara otomatis dari sini!
  * ==============================================================================
  */
 
 export const INITIAL_CARD_DATA: CardData = {
   // ----------------------------------------------------------------------------
-  // 1. PERSONAL NAMES & ANNIVERSARY COUNTER
+  // 1. NAMA PRIBADI & PENGHITUNG ANNIVERSARY
   // ----------------------------------------------------------------------------
-  recipientName: 'Claire',
-  senderName: 'Leo',
-  senderSignature: 'With all my love, Leo 💕',
-  anniversaryDate: 'September 28', // Late September 1-year anniversary (365 days)
+  recipientName: 'Mujianti',
+  senderName: 'Afsal Maulana',
+  senderSignature: 'Dengan segenap cinta, Afsal Maulana',
+  anniversaryDate: '30 Desember 2025',
   daysTogether: 365,
-  anniversaryBadgeText: '1 Year • 365 Days Together 💕',
+  anniversaryBadgeText: '1 Tahun • 365 Hari Bersama',
 
   // ----------------------------------------------------------------------------
-  // 2. COVER SCREEN
+  // 2. LAYAR SAMPUL
   // ----------------------------------------------------------------------------
-  coverTitle: 'One Year With You ❤️',
-  coverSubtitle: "365 days of laughter, late-night talks, and falling deeper in love every single day. Let's relive our journey together...",
+  coverTitle: 'Satu Tahun Bersamamu',
+  coverSubtitle: '365 hari penuh tawa, obrolan larut malam, dan rasa sayang yang kian tumbuh setiap hari. Mari kita ulang kembali perjalanan kita bersama...',
 
   // ----------------------------------------------------------------------------
-  // 3. PLAYFUL QUESTION SCREEN
+  // 3. LAYAR PERTANYAAN INTERAKTIF
   // ----------------------------------------------------------------------------
-  questionTitle: 'Would you choose me all over again? ❤️',
-  questionSubtitleInitial: "After 365 days together, Claire... There are only two choices! 😉",
-  questionSubtitleDodge: "You know in your heart there's only one right answer! 💕",
-  questionYesText: 'YES, A THOUSAND TIMES! 🥰',
+  questionTitle: 'Apakah kamu akan memilihku lagi dari awal?',
+  questionSubtitleInitial: 'Setelah 365 hari bersama, Mujianti... hanya ada dua pilihan.',
+  questionSubtitleDodge: 'Di lubuk hatimu, kamu tahu hanya ada satu jawaban yang tepat.',
+  questionYesText: 'YA, SERIBU KALI PUN!',
   questionNoTexts: [
-    'No 🙈',
-    'After 365 days?! 🥺',
-    'Think again! 😜',
-    'Too slow! 🏃‍♂️',
-    'Nice try! ✨',
-    'Oops, No was not found 💫',
-    'Can’t touch this! 🎶',
-    'Just press Yes! 🥰',
+    'Tidak',
+    'Setelah 365 hari?!',
+    'Pikirkan lagi!',
+    'Terlalu lambat!',
+    'Usaha yang bagus!',
+    'Ups, opsi Tidak tidak ditemukan',
+    'Tidak bisa disentuh!',
+    'Tekan Ya saja!',
   ],
 
   // ----------------------------------------------------------------------------
-  // 4. MEMORY TIMELINE & GALLERY (EMOTIONAL CENTERPIECE)
+  // 4. LINIMASA KENANGAN & GALERI
   // ----------------------------------------------------------------------------
-  galleryTitle: 'Our Journey This Past Year 📸',
-  gallerySubtitle: 'From that first shy hello to 365 days by your side, every chapter has been pure magic.',
-  galleryContinueButtonText: 'Continue to Our 1 Year Quiz 💖',
+  galleryTitle: 'Perjalanan Kita Setahun Terakhir',
+  gallerySubtitle: 'Dari sapaan pertama yang canggung hingga 365 hari di sisimu, setiap bab terasa istimewa.',
+  galleryContinueButtonText: 'Lanjut ke Kuis 1 Tahun Kita',
   milestones: [
     {
       id: 1,
-      title: 'First met',
-      date: 'Autumn 2025',
-      description: 'The rainy afternoon at the cafe where coffee turned into 4 hours of nonstop laughter and instant sparks.',
+      title: 'Pertama kali bertemu',
+      date: 'Musim Gugur 2025',
+      description: 'Sore yang hujan di kafe ketika secangkir kopi berubah menjadi empat jam obrolan penuh tawa dan kecocokan instan.',
       photoId: 1,
     },
     {
       id: 2,
-      title: 'First date',
-      date: 'Winter 2025',
-      description: 'Nervous butterflies, endless smiles across the table, and walking together holding hands under the glow of streetlights.',
+      title: 'Kencan pertama',
+      date: 'Musim Dingin 2025',
+      description: 'Rasa gugup yang manis, senyum yang tak habis di seberang meja, dan berjalan bergandengan tangan di bawah cahaya lampu jalan.',
       photoId: 2,
     },
     {
       id: 3,
-      title: 'Made it official',
-      date: 'Spring 2026',
-      description: 'Under a quiet sky full of stars, we made the easiest promise in the world, that it’s you and me, always.',
+      title: 'Resmi bersama',
+      date: 'Musim Semi 2026',
+      description: 'Di bawah langit malam yang berbintang, kita membuat janji paling mudah di dunia: hanya kamu dan aku, selamanya.',
       photoId: 3,
     },
     {
       id: 4,
-      title: 'Our first trip',
-      date: 'Summer 2026',
-      description: 'Windows rolled down, singing our favorite song on repeat, completely lost in the mountain air.',
+      title: 'Perjalanan pertama kita',
+      date: 'Musim Panas 2026',
+      description: 'Jendela terbuka, menyanyikan lagu favorit berulang kali, dan menikmati udara pegunungan sepenuhnya.',
       photoId: 4,
     },
     {
       id: 5,
-      title: 'Quiet ordinary days',
-      date: 'Throughout our year',
-      description: 'Surprise flowers on random Tuesdays, cooking dinner together in our socks, and sweet effortless peace.',
+      title: 'Hari-hari biasa yang menenangkan',
+      date: 'Sepanjang tahun kita',
+      description: 'Bunga kejutan di hari Selasa yang acak, memasak makan malam bersama, dan ketenangan yang terasa alami.',
       photoId: 5,
     },
     {
       id: 6,
-      title: 'Today, 1 Year',
-      date: 'Late September • 365 Days',
-      description: '365 days of loving you, the best year of my life, and only the opening chapter of our forever.',
+      title: 'Hari ini, 1 Tahun',
+      date: 'Akhir September • 365 Hari',
+      description: '365 hari mencintaimu—tahun terbaik dalam hidupku, sekaligus bab pembuka untuk selamanya.',
       photoId: 6,
     },
   ],
@@ -107,8 +107,8 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 1,
       imageUrl: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=800&auto=format&fit=crop&q=80',
-      caption: 'The rainy cafe where coffee turned into 4 hours of talking like we had known each other forever.',
-      date: 'October 14, 2025',
+      caption: 'Kafe saat hujan ketika kopi berubah menjadi empat jam obrolan seolah kita sudah saling kenal lama.',
+      date: '14 Oktober 2025',
       location: 'Little Corner Cafe',
       milestoneId: 1,
       rotation: -2.5,
@@ -116,8 +116,8 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 2,
       imageUrl: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80',
-      caption: 'Walking along the beach, cold breeze in our faces, holding hands and never wanting the night to end.',
-      date: 'January 20, 2026',
+      caption: 'Menyusuri pantai dengan angin sejuk menerpa wajah, bergandengan tangan, dan enggan mengakhiri malam.',
+      date: '20 Januari 2026',
       location: 'Sunset Cove Beach',
       milestoneId: 2,
       rotation: 3.2,
@@ -125,8 +125,8 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 3,
       imageUrl: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80',
-      caption: 'Sparklers, soft whispers, and the exact moment we made it official. Best decision of my life.',
-      date: 'March 18, 2026',
+      caption: 'Kembang api, bisikan pelan, dan momen saat kita resmi bersama. Keputusan terbaik dalam hidupku.',
+      date: '18 Maret 2026',
       location: 'Pine Ridge Overlook',
       milestoneId: 3,
       rotation: -1.8,
@@ -134,8 +134,8 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 4,
       imageUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&auto=format&fit=crop&q=80',
-      caption: 'Our first weekend getaway, funny wrong turns, great snacks, and endless road trip singing.',
-      date: 'June 05, 2026',
+      caption: 'Liburan akhir pekan pertama kita: salah belok yang mengundang tawa, camilan enak, dan bernyanyi sepanjang jalan.',
+      date: '5 Juni 2026',
       location: 'Highland Pass',
       milestoneId: 4,
       rotation: 2.1,
@@ -143,105 +143,103 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 5,
       imageUrl: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?w=800&auto=format&fit=crop&q=80',
-      caption: 'Fresh blooms on a random Tuesday just to see your radiant smile light up the whole room.',
-      date: 'August 12, 2026',
-      location: 'Our Cozy Sanctuary',
+      caption: 'Bunga segar di hari Selasa yang biasa demi melihat senyummu menerangi seluruh ruangan.',
+      date: '12 Agustus 2026',
+      location: 'Ruang Favorit Kita',
       milestoneId: 5,
       rotation: -3.0,
     },
     {
       id: 6,
       imageUrl: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&auto=format&fit=crop&q=80',
-      caption: 'Today, exactly 1 year, 365 days, and my heart belongs to you more than ever.',
-      date: 'Today • 1 Year Anniversary',
-      location: 'Right Here With You',
+      caption: 'Hari ini genap 1 tahun, 365 hari, dan hatiku sepenuhnya milikmu lebih dari sebelumnya.',
+      date: 'Hari Ini • Anniversary 1 Tahun',
+      location: 'Di Sini Bersamamu',
       milestoneId: 6,
       rotation: 1.5,
     },
   ],
 
   // ----------------------------------------------------------------------------
-  // 5. 1-YEAR ANNIVERSARY MINI QUIZ
-  // ----------------------------------------------------------------------------
-  // 5. PLAYFUL 1-YEAR ANNIVERSARY TRIVIA (ROMANTIC BANTER)
+  // 5. KUIS SINGKAT ANNIVERSARY 1 TAHUN
   // ----------------------------------------------------------------------------
   quizTitle: 'Kenangan Manis 1 Tahun Kita',
   quizQuestions: [
     {
       id: 1,
-      question: 'Di mana tempat first date kita yang paling bikin deg degan jalan berdua?',
+      question: 'Di mana tempat kencan pertama kita yang paling membuat kita berdebar saat berjalan berdua?',
       options: [
-        'Sunset Cove Beach, jalan di tepi pantai sambil kedinginan bareng 🌊',
-        'Kafe sudut kota tempat kita ngobrol berjam jam ☕',
-        'Bioskop waktu kita nonton film tapi malah ga fokus 🍿',
-        'Taman kota jalan sore sambil minum es boba 🧋',
+        'Sunset Cove Beach, berjalan di tepi pantai sambil merasakan udara dingin bersama',
+        'Kafe di sudut kota tempat kita mengobrol berjam-jam',
+        'Bioskop saat kita menonton film namun kurang fokus',
+        'Taman kota berjalan sore sambil menikmati minuman',
       ],
       correctIndex: 0,
-      correctExplanation: 'Tuh kan bener! Sunset Cove Beach, jalan di tepi pantai dingin tapi tangan kita hangat banget 💕',
-      wrongExplanation: 'Masa kamu lupa sih sayang? 😭 Masa kenangan manis first date kita kamu ga inget, coba tebak lagi dong 🥺',
+      correctExplanation: 'Tepat sekali! Sunset Cove Beach—udara pantainya dingin, tetapi genggaman tangan kita terasa hangat.',
+      wrongExplanation: 'Masa kamu lupa? Coba ingat kembali kenangan kencan pertama kita lalu pilih lagi.',
       emoji: '🌊',
     },
     {
       id: 2,
-      question: 'Di mana tempat paling berkesan waktu kita resmi jadian di bawah taburan bintang?',
+      question: 'Di mana momen paling berkesan saat kita resmi bersama di bawah langit berbintang?',
       options: [
-        'Restoran atap gedung sambil lihat pemandangan kota 🌃',
-        'Pine Ridge Overlook waktu kita main kembang api berdua ✨',
-        'Dermaga danau waktu kita duduk berdua malam hari 🌙',
-        'Di dalam mobil sambil dengerin lagu favorit berdua 🎵',
+        'Restoran atap gedung sambil menikmati pemandangan kota',
+        'Pine Ridge Overlook saat kita menyalakan kembang api berdua',
+        'Dermaga danau saat kita duduk bersama di malam hari',
+        'Di dalam mobil sambil mendengarkan lagu favorit',
       ],
       correctIndex: 1,
-      correctExplanation: 'Tepat banget sayang! Momen kembang api di Pine Ridge Overlook itu keputusan terbaik dalam hidupku 💖',
-      wrongExplanation: 'Yakin pilih yang itu? 😏 Masa momen resmi jadian kita kamu lupa sih sayang, ayo tebak lagi yang beneran 🥺',
+      correctExplanation: 'Benar sekali! Momen kembang api di Pine Ridge Overlook adalah salah satu keputusan terbaik dalam hidupku.',
+      wrongExplanation: 'Yakin dengan pilihan itu? Coba tebak lagi momen saat kita resmi bersama.',
       emoji: '✨',
     },
     {
       id: 3,
-      question: 'Hal seru dan lucu apa yang paling berkesan pas kita road trip pertama ke Highland Pass?',
+      question: 'Hal paling berkesan saat perjalanan darat pertama kita ke Highland Pass adalah?',
       options: [
-        'Ban mobil kempes di tengah jalan waktu mau sunset 🛞',
-        'Semua bekal camilan tumpah berantakan di jok belakang 🍪',
-        'Salah jalan dan nyasar bareng, tapi malah seru nyanyi lagu cinta di mobil 🚗',
-        'Ketinggalan kamera sampai harus putar balik jauh 📸',
+        'Ban mobil kempes di tengah jalan menjelang matahari terbenam',
+        'Seluruh bekal camilan tumpah di kursi belakang',
+        'Salah arah hingga tersesat, namun berubah menjadi sesi bernyanyi bersama di mobil',
+        'Kamera tertinggal sehingga harus memutar balik jauh',
       ],
       correctIndex: 2,
-      correctExplanation: 'Iya bener banget! Walau nyasar, lagu favorit dan tawa kita berdua bikin perjalanannya ga terlupakan 🚗💕',
-      wrongExplanation: 'Ih masa petualangan pertama kita kamu lupa? 😭 Jangan godain aku dong sayang, coba pilih kenangan yang beneran 🙈',
+      correctExplanation: 'Betul sekali! Meski sempat tersesat, lagu favorit dan tawa kita membuat perjalanan itu tak terlupakan.',
+      wrongExplanation: 'Masa petualangan pertama kita terlupakan? Coba pilih kenangan yang tepat.',
       emoji: '🚗',
     },
     {
       id: 4,
-      question: 'Kejutan manis apa yang tiba tiba datang di hari Selasa santai tanpa alasan khusus?',
+      question: 'Kejutan apa yang datang tiba-tiba di hari Selasa yang santai tanpa alasan khusus?',
       options: [
-        'Buket bunga segar yang tiba tiba sampai cuma buat lihat senyum kamu 🌸',
-        'Kotak cokelat manis favorit yang diantar ke rumah kamu 🍫',
-        'Pesan antar kopi susu kesukaan kamu pas lagi capek kerja ☕',
-        'Kartu ucapan manis yang terselip diam diam di dalam tas kamu 💌',
+        'Buket bunga segar yang dikirim hanya untuk melihat senyummu',
+        'Kotak cokelat favorit yang diantar ke rumah',
+        'Pesanan kopi susu kesukaan saat lelah bekerja',
+        'Kartu ucapan yang terselip di dalam tas',
       ],
       correctIndex: 0,
-      correctExplanation: 'Tuh kan bener! Karena bikin kamu tersenyum itu ga butuh alasan atau tanggal khusus di kalender 🌸🥰',
-      wrongExplanation: 'Aduh masa bunga kejutan dari aku kamu lupa sih? 😭 Coba diingat ingat lagi pakai hati sayang 🥺',
+      correctExplanation: 'Benar! Membuatmu tersenyum tidak pernah membutuhkan alasan atau tanggal khusus di kalender.',
+      wrongExplanation: 'Coba ingat kembali kejutan bunga tersebut dan pilih jawaban yang sesuai.',
       emoji: '🌸',
     },
   ],
-  quizResultTitle: '1 Tahun Bersama, Cinta Kita Selalu Juara! 💕',
-  quizResultDescription: '365 hari penuh tawa, cinta, dan ribuan momen manis berdua. Ga ada ujian yang bisa ngalahin dalamnya rasa sayang kita berdua, Claire! 🥰',
-  quizResultVerdict: 'Certified 100% Soulmate, Seumur Hidup Bersama ✨',
-  quizContinueButtonText: 'Buka Surat Cinta Anniversary 💌',
+  quizResultTitle: '1 Tahun Bersama, Cinta Kita Selalu Terjaga',
+  quizResultDescription: '365 hari penuh tawa, kasih sayang, dan ribuan momen berharga. Tidak ada jarak atau waktu yang mengurangi rasa sayang ini, Mujianti.',
+  quizResultVerdict: 'Terverifikasi 100% Serasi untuk Melangkah Bersama',
+  quizContinueButtonText: 'Buka Surat Cinta Anniversary',
 
   // ----------------------------------------------------------------------------
-  // 6. FINAL 1-YEAR ANNIVERSARY LETTER
+  // 6. SURAT PENUTUP ANNIVERSARY 1 TAHUN
   // ----------------------------------------------------------------------------
-  letterTitle: 'To My Person, One Year In ✨',
-  letterGreeting: 'Dearest Claire,',
+  letterTitle: 'Untukmu, Setelah Satu Tahun Bersama',
+  letterGreeting: 'Mujianti tersayang,',
   letterParagraphs: [
-    "It feels like just yesterday we shared our very first nervous smile, yet somehow, living life with you feels as natural and essential as breathing. Exactly 365 days ago, our paths aligned into something extraordinary.",
-    "Looking back over this past year, my favorite memories are not just the big milestones, they are the quiet, golden moments. The late night drives with the music humming, the inside jokes that only we understand, and the effortless comfort of simply sitting beside you in silence.",
-    "You have taught me what it means to feel truly seen, cherished, and safe. Through every high and low, your patience, warmth, and gentle humor have been my steady sanctuary.",
-    "They say time flies when you're happy, but with you, every single day has felt deeply meaningful. Out of all the people in this world, choosing you, and being chosen by you, remains the greatest privilege of my life.",
-    "Thank you for 365 days of unconditional love, infectious laughter, and endless warmth. Year one was only our opening chapter, and I can't wait to write the rest of our lifetime together.",
+    'Rasanya baru kemarin kita berbagi senyum pertama yang penuh gugup, namun menjalani hari bersamamu kini terasa sealami dan sepenting bernapas. Tepat 365 hari yang lalu, langkah kita bertemu menjadi sesuatu yang luar biasa.',
+    'Menengok satu tahun ke belakang, kenangan favoritku bukan hanya pencapaian besar, melainkan momen-momen tenang yang berharga: berkendara larut malam dengan alunan musik, lelucon kecil yang hanya kita pahami, serta kenyamanan sederhana saat duduk berdampingan dalam diam.',
+    'Kamu telah mengajarkanku arti merasa benar-benar dipahami, dihargai, dan aman. Di setiap pasang surut, kesabaran, kehangatan, dan humor lembutmu selalu menjadi tempatku berpulang.',
+    'Orang bilang waktu berlalu cepat saat kita bahagia, tetapi bersamamu setiap hari terasa begitu bermakna. Dari sekian banyak orang di dunia ini, memilihmu—dan dipilih olehmu—tetap menjadi kehormatan terbesar dalam hidupku.',
+    'Terima kasih atas 365 hari penuh cinta tanpa syarat, tawa yang menular, dan kehangatan yang tak berkesudahan. Tahun pertama hanyalah bab pembuka, dan aku menantikan seluruh perjalanan kita ke depan.',
   ],
-  letterAnniversaryBlessingTitle: 'Happy 1st Anniversary, Claire! 🥂✨',
-  letterAnniversaryBlessingSubtitle: "Here's to 365 days of loving you, and all the years yet to come.",
-  letterSignOffLabel: 'Forever and always yours,',
+  letterAnniversaryBlessingTitle: 'Selamat Anniversary ke-1, Mujianti!',
+  letterAnniversaryBlessingSubtitle: 'Untuk 365 hari mencintaimu, dan seluruh tahun yang akan kita jalani bersama.',
+  letterSignOffLabel: 'Selalu dan selamanya untukmu,',
 };
