@@ -538,13 +538,13 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5 bg-rose-200/70 border border-white/60 shadow-xs rotate-[-2deg] rounded-xs backdrop-blur-xs pointer-events-none z-10" />
 
               {/* Photo Image Frame */}
-              <div className="relative aspect-4/3 w-full overflow-hidden rounded bg-stone-100 mb-3.5">
+              <div className="relative aspect-[21/9] w-full overflow-hidden rounded-xl bg-[#120e1a] mb-3.5 flex items-center justify-center">
                 <img
                   src={photo.imageUrl}
                   alt={photo.caption}
                   loading="lazy"
                   style={{ filter: photoFilterCss }}
-                  className="w-full h-full object-cover transition-all duration-500 group-hover:scale-108"
+                  className="w-full h-full object-contain rounded-xl transition-all duration-500 group-hover:scale-105"
                 />
                 {!isThisPhotoEditing && (
                   <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2">
@@ -813,7 +813,7 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
             <div
               onClick={triggerIntenseConfettiRain}
               title="Tap photo to rain confetti!"
-              className="relative aspect-4/3 w-full rounded-xl overflow-hidden mb-3 bg-stone-100 shadow-inner cursor-pointer group"
+              className="relative max-h-[70vh] w-full rounded-xl overflow-hidden mb-3 bg-[#120e1a] shadow-inner cursor-pointer group flex items-center justify-center"
             >
               <img
                 src={selectedPhoto.imageUrl}
@@ -821,7 +821,7 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
                 style={{
                   filter: PHOTO_FILTERS.find((f) => f.id === selectedPhoto.filter)?.cssFilter || 'none',
                 }}
-                className="w-full h-full object-cover transition-all duration-300"
+                className="max-h-[70vh] w-auto max-w-full object-contain rounded-xl transition-all duration-300"
               />
               <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
