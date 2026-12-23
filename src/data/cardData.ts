@@ -3,7 +3,7 @@ import { CardData } from '../types';
 
 /**
  * ==============================================================================
- * FOREVERCARD — ANNIVERSARY 1 TAHUN
+ * JIAF — ANNIVERSARY 1 TAHUN
  * Untuk Mujianti, dari Afsal Maulana.
  *
  * Seluruh konten anniversary dikonfigurasi dalam satu file ini.

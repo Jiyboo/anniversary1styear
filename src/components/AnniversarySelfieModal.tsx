@@ -225,7 +225,7 @@ export const AnniversarySelfieModal: React.FC<AnniversarySelfieModalProps> = ({
                     REC
                   </span>
                   <span className="bg-black/40 px-2 py-0.5 rounded-full backdrop-blur-xs">
-                    ForeverCard Cam
+                    JIAF Cam
                   </span>
                 </div>
 

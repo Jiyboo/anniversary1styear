@@ -183,7 +183,7 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
     const url = window.location.href;
 
     const shareData = {
-      title: 'ForeverCard 1 Year Anniversary 💕',
+      title: 'JIAF 1 Year Anniversary 💕',
       text: 'Spesial 1 tahun perjalanan cinta kita berdua, buka kartu anniversary kita ya sayang 💕',
       url,
     };

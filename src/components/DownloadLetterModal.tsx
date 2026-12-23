@@ -231,7 +231,7 @@ export const DownloadLetterModal: React.FC<DownloadLetterModalProps> = ({
 
       const link = document.createElement('a');
       link.href = dataUrl;
-      link.download = `ForeverCard-Letter-${recipientName.replace(/\s+/g, '-')}.png`;
+      link.download = `JIAF-Letter-${recipientName.replace(/\s+/g, '-')}.png`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -400,7 +400,7 @@ export const DownloadLetterModal: React.FC<DownloadLetterModalProps> = ({
                 {letterTitle}
               </h2>
               <p className={`text-xs sm:text-sm uppercase tracking-widest mt-1 opacity-75 ${currentPaper.accentClass}`}>
-                ForeverCard Keepsake Edition
+                JIAF anniversary letter
               </p>
             </div>
 
@@ -454,7 +454,7 @@ export const DownloadLetterModal: React.FC<DownloadLetterModalProps> = ({
 
             {/* Subtle Footer Timestamp */}
             <div className="text-center mt-8 pt-3 border-t border-stone-400/20 text-[10px] opacity-60">
-              Cherished with ForeverCard &bull; Written with all my love
+              Cherished with JIAF &bull; Written with all my love
             </div>
           </div>
         </div>
