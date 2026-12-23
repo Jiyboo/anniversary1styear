@@ -189,7 +189,7 @@ export const INITIAL_CARD_DATA: CardData = {
         'Tiktok',
       ],
       correctIndex: 1,
-      correctExplanation: 'Benar sekali sayang! awalnya kita berdua tidak akan menyangka hingga sejajuh ini dan aku sangat beruntung saat itu bermain telegram.',
+      correctExplanation: 'Benar sekali sayang! awalnya kita berdua tidak akan menyangka hingga sejauh ini dan aku sangat beruntung saat itu bermain telegram.',
       wrongExplanation: 'Yakin dengan pilihan itu? Coba tebak lagi momen saat kita pertama kali bertemu.',
       emoji: '✨',
     },
