@@ -125,7 +125,7 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 3,
       imageUrl: '/images/pacaran.jpg',
-      caption: 'Pada saat itu di pagi hari kita teleponan seperti biasa hingga kamu menanyakan status kita dan aku saat itu memberanikand diriku untuk menyatakan perasaan keepada mu',
+      caption: 'Pada saat itu di pagi hari kita teleponan seperti biasa hingga kamu menanyakan status kita dan aku saat itu memberanikand diriku untuk menyatakan perasaan kepada mu',
       date: '31 Desember 2025',
       location: 'Whatsapp',
       milestoneId: 3,
