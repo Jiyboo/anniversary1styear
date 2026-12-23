@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Calendar, MapPin, ChevronRight, X, Heart, Camera, SlidersHorizontal, CloudRain, Share2, Check, MessageCircle, Download, Pencil } from 'lucide-react';
+import { Sparkles, Calendar, MapPin, ChevronRight, X, Heart, Camera, Share2, Check, MessageCircle, Download, Pencil } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PhotoItem, MilestoneItem } from '../types';
-import { AnniversarySelfieModal, PHOTO_FILTERS, PhotoFilterType } from './AnniversarySelfieModal';
+import { AnniversarySelfieModal, PHOTO_FILTERS } from './AnniversarySelfieModal';
 import { romanticAudio } from '../utils/audio';
 import { downloadCollageImage } from '../utils/collageGenerator';
 
@@ -515,13 +515,13 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
               >
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-20 h-5 bg-rose-200/70 border border-white/60 shadow-xs rotate-[-2deg] rounded-xs backdrop-blur-xs pointer-events-none z-10" />
 
-                <div className="relative w-full aspect-[4/3] overflow-hidden rounded-xl bg-stone-100 mb-3.5">
+                <div className="relative w-full aspect-[21/9] overflow-hidden rounded-xl bg-[#120e1a] mb-3.5 flex items-center justify-center">
                   <img
                     src={photo.imageUrl}
                     alt={photo.caption}
                     loading="lazy"
                     style={{ filter: photoFilterCss }}
-                    className="w-full h-full aspect-[4/3] object-cover rounded-xl transition-all duration-500 group-hover:scale-105"
+                    className="w-full h-full object-contain rounded-xl transition-all duration-500 group-hover:scale-105"
                   />
                   {!isThisPhotoEditing && (
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2">
@@ -775,14 +775,14 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-full aspect-[4/3] overflow-hidden rounded-xl bg-stone-100 mb-4">
+            <div className="w-full max-h-[70vh] overflow-hidden rounded-xl bg-[#120e1a] mb-4 flex items-center justify-center">
               <img
                 src={selectedPhoto.imageUrl}
                 alt={selectedPhoto.caption}
                 style={{
                   filter: PHOTO_FILTERS.find((f) => f.id === selectedPhoto.filter)?.cssFilter || 'none',
                 }}
-                className="w-full h-full object-cover rounded-xl"
+                className="max-h-[70vh] w-auto max-w-full object-contain rounded-xl"
               />
             </div>
 
