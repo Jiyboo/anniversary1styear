@@ -133,7 +133,7 @@ export const INITIAL_CARD_DATA: CardData = {
     },
     {
       id: 4,
-      imageUrl: '/images/pacaran.jpg',
+      imageUrl: '/images/meet.jpg',
       caption: 'Akhirnya rencana aku ke sana untuk melihat kamu secara langsung terwujud aku melihat kamu secara langsung dan aku langsung terpesona dengan kamu teernyata kamu lebih cantik dan melebihi ekspetasiku',
       date: '28 Juni 2026',
       location: 'Cianjur Selatan',
