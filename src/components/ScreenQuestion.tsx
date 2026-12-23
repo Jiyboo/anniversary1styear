@@ -15,19 +15,19 @@ interface ScreenQuestionProps {
 
 export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
   recipientName,
-  questionTitle = 'Do you like me? ❤️',
+  questionTitle = 'Apakah kamu menyayangiku? ❤️',
   questionSubtitleInitial,
-  questionSubtitleDodge = "You know in your heart there's only one right answer! 💕",
-  questionYesText = 'YES, OF COURSE! 🥰',
+  questionSubtitleDodge = 'Jauh di dalam hatimu, kamu tahu hanya ada satu jawaban yang tepat! 💕',
+  questionYesText = 'TENTU! AKU PILIH KAMU! 🥰',
   questionNoTexts = [
-    'No 🙈',
-    'Are you sure? 🥺',
-    'Think again! 😜',
-    'Too slow! 🏃‍♂️',
-    'Nice try! ✨',
-    'Oops, No was not found 💫',
-    'Can’t touch this! 🎶',
-    'Just press Yes! 🥰',
+    'Tidak 🙈',
+    'Kamu yakin? 🥺',
+    'Coba pikirkan lagi! 😜',
+    'Terlalu lambat! 🏃‍♂️',
+    'Usaha yang bagus! ✨',
+    'Ups, tombol Tidak tidak ditemukan 💫',
+    'Tidak bisa disentuh! 🎶',
+    'Tekan tombol Ya saja! 🥰',
   ],
   onAnswerYes,
 }) => {
@@ -42,7 +42,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
 
   const playfulNoTexts = questionNoTexts;
 
-  // Pindahkan tombol NO ke posisi acak dalam layar
+  // Memindahkan tombol TIDAK ke posisi acak di layar
   const dodgeNoButton = () => {
     const padding = 16;
 
@@ -73,7 +73,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
     romanticAudio.playDodgeSqueak();
   };
 
-  // Deteksi kursor mendekati tombol NO
+  // Mendeteksi kursor yang mendekati tombol TIDAK
   useEffect(() => {
     let lastDodgeTime = 0;
 
@@ -92,7 +92,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
 
       const now = Date.now();
 
-      // Hindari tombol berpindah terlalu sering
+      // Mencegah tombol berpindah terlalu sering
       if (dist < 90 && now - lastDodgeTime > 400) {
         lastDodgeTime = now;
         dodgeNoButton();
@@ -106,7 +106,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
     };
   }, []);
 
-  // Pastikan posisi tombol tetap berada dalam layar ketika ukuran berubah
+  // Menyesuaikan posisi tombol ketika ukuran layar berubah
   useEffect(() => {
     const handleResize = () => {
       if (!noPosition || !noBtnRef.current) return;
@@ -163,7 +163,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
         "
       >
 
-        {/* Animated cute emoji / illustration */}
+        {/* Ilustrasi emoji animasi */}
         <div className="relative mb-6 shrink-0">
           <div className="
             w-24 h-24 sm:w-28 sm:h-28
@@ -187,7 +187,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
           </span>
         </div>
 
-        {/* Question Header - Responsive & Multi-line */}
+        {/* Judul pertanyaan - Responsif dan dapat terdiri dari beberapa baris */}
         <h2
           className="
             w-full max-w-[680px]
@@ -206,7 +206,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
           {questionTitle}
         </h2>
 
-        {/* Question Subtitle */}
+        {/* Kalimat pendukung pertanyaan */}
         <p
           className="
             w-full max-w-md
@@ -221,18 +221,18 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
         >
           {dodgeCount === 0
             ? questionSubtitleInitial ||
-              `Please answer honestly, ${recipientName}... There are only two choices! 😉`
+              `Jawab dengan jujur ya, ${recipientName}... Hanya ada dua pilihan! 😉`
             : questionSubtitleDodge}
         </p>
 
-        {/* Buttons Playground Area */}
+        {/* Area tombol interaktif */}
         <div className="
           relative w-full min-h-36 sm:min-h-40
           flex flex-wrap items-center
           justify-center gap-4
         ">
 
-          {/* Static YES button */}
+          {/* Tombol YA */}
           <div className="relative z-10">
             <button
               id="question-yes-button"
@@ -271,7 +271,7 @@ export const ScreenQuestion: React.FC<ScreenQuestionProps> = ({
             </button>
           </div>
 
-          {/* Dodging NO button */}
+          {/* Tombol TIDAK yang selalu menghindar */}
           <button
             ref={noBtnRef}
             id="question-no-button"
