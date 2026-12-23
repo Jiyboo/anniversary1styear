@@ -106,10 +106,10 @@ export const INITIAL_CARD_DATA: CardData = {
   photos: [
     {
       id: 1,
-      imageUrl: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=800&auto=format&fit=crop&q=80',
-      caption: 'Kafe saat hujan ketika kopi berubah menjadi empat jam obrolan seolah kita sudah saling kenal lama.',
-      date: '14 Oktober 2025',
-      location: 'Little Corner Cafe',
+      imageUrl: '/images/first.png',
+      caption: 'Telegram saat bosan aku bermain anonymous chat dadn bertemu dengan kamu',
+      date: '20 Maret 2025',
+      location: 'Telegram',
       milestoneId: 1,
       rotation: -2.5,
     },
