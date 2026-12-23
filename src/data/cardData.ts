@@ -151,10 +151,10 @@ export const INITIAL_CARD_DATA: CardData = {
     },
     {
       id: 6,
-      imageUrl: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&auto=format&fit=crop&q=80',
-      caption: 'Hari ini genap 1 tahun, 365 hari, dan hatiku sepenuhnya milikmu lebih dari sebelumnya.',
+      imageUrl: '/images/Anniversary.png',
+      caption: 'Hari ini genap 1 tahun, 365 hari, dan hatiku sepenuhnya memilihmu.',
       date: 'Hari Ini • Anniversary 1 Tahun',
-      location: 'Di Sini Bersamamu',
+      location: 'Jakarta & Cianjur Selatan',
       milestoneId: 6,
       rotation: 1.5,
     },
