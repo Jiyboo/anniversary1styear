@@ -133,8 +133,8 @@ export const INITIAL_CARD_DATA: CardData = {
     },
     {
       id: 4,
-      imageUrl: '/images/meet.jpg',
-      caption: 'Akhirnya rencana aku ke sana untuk melihat kamu secara langsung terwujud aku melihat kamu secara langsung dan aku langsung terpesona dengan kamu teernyata kamu lebih cantik dan melebihi ekspetasiku',
+      imageUrl: '/images/kencan.png',
+      caption: 'Keesokan harinya kita langsung berencana ngedate dan  teeempat yang kita tuju adalah Citambur teeempat yang bagus dan indah meskipun jalannya sangat tidak ramah dan melelahkan karena aku di temani oleh kamu rasa tersebut hilang setelah sampai dan melihat kamu disana',
       date: '28 Juni 2026',
       location: 'Cianjur Selatan',
       milestoneId: 4,
