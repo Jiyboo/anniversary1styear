@@ -107,7 +107,7 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 1,
       imageUrl: '/images/first.png',
-      caption: 'Telegram saat bosan aku bermain anonymous chat dadn bertemu dengan kamu',
+      caption: 'Saat bosan aku bermain anonymous chat di telegram dan bertemu dengan kamu',
       date: '20 Maret 2025',
       location: 'Telegram',
       milestoneId: 1,
