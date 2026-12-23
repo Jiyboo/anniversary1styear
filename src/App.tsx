@@ -220,7 +220,7 @@ export default function App() {
 
       {/* Footer Branding */}
       <footer className="relative z-20 py-4 text-center text-xs text-stone-400 font-medium select-none">
-        <p>ForeverCard &bull; Made with all the love in the universe &bull; Forever &amp; Always</p>
+        <p>JIAF &bull; Made with all the love in the universe &bull; Forever &amp; Always</p>
       </footer>
     </div>
   );
