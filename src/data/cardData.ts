@@ -69,7 +69,7 @@ export const INITIAL_CARD_DATA: CardData = {
     },
     {
       id: 2,
-      title: 'Telepon pertam',
+      title: 'Telepon pertama',
       date: '12 Juni 2025',
       description: 'Aku Mengajak kamu untuk telepon untuk pertama kali nya saat itu kamu tidak percaya diri tapi aku memaksa mu dan akhirnya kamu memberanikan diri',
       photoId: 2,
@@ -83,7 +83,7 @@ export const INITIAL_CARD_DATA: CardData = {
     },
     {
       id: 4,
-      title: 'Peertama kali bertatap muka',
+      title: 'Pertama kali bertatap muka',
       date: '28 Juni 2026',
       description: 'Setelah banyak rencana dan banyak pengunduran waktu akhirnya kita bertemu dan bertatap muka untuk yang pertama kali nya hal teerseebut meembuatku sangat senang saat bertatap  muka dengan kamu',
       photoId: 4,
