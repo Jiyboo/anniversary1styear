@@ -78,7 +78,7 @@ export const INITIAL_CARD_DATA: CardData = {
       id: 3,
       title: 'Berpacaran',
       date: '31 Desember 2025',
-      description: 'Di bawah langit yang masih pagi bangat kamu bertanya teeentang status hubungan kita dan aku akhirnya memberanikan diri untuk menyatakan peerasaanku pada dirimu',
+      description: 'Di bawah langit yang masih pagi bangat kamu bertanya tentang status hubungan kita dan aku akhirnya memberanikan diri untuk menyatakan peerasaanku pada dirimu',
       photoId: 3,
     },
     {
@@ -116,7 +116,7 @@ export const INITIAL_CARD_DATA: CardData = {
     {
       id: 2,
       imageUrl: '/images/call.jpg',
-      caption: 'Saat pertama kali telepon aku mengingat dirimu yang masih malu malu lalu lama lama kamu meebeereanikan diri untuk telepon hingga melakukan video call',
+      caption: 'Saat pertama kali telepon aku mengingat dirimu yang masih malu malu lalu lama lama kamu memberanikan diri untuk telepon hingga melakukan video call',
       date: '12 Juni 2025',
       location: 'Whatsapp',
       milestoneId: 2,
