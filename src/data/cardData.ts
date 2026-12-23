@@ -118,7 +118,7 @@ export const INITIAL_CARD_DATA: CardData = {
       imageUrl: '/images/call.jpg',
       caption: 'Saat pertama kali telepon aku mengingat dirimu yang masih malu malu lalu lama lama kamu memberanikan diri untuk telepon hingga melakukan video call',
       date: '12 Juni 2025',
-      location: 'Whatsapp',
+      location: 'Instagram',
       milestoneId: 2,
       rotation: 3.2,
     },
