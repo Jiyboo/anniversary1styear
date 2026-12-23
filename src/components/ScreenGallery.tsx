@@ -378,7 +378,7 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
                 Perjalanan 1 Tahun Kita &bull; {milestones.length} Momen Bersejarah
               </span>
               <p className="text-[11px] text-stone-500 mt-0.5">
-                Tap any milestone to filter our memories, or view all photos below
+                Pilih salah satu momen untuk mengenang kembali cerita kita, atau lihat semua foto kenangan di bawah ini. ❤️
               </p>
             </div>
             <div className="flex items-center gap-2">
