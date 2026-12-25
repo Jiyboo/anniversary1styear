@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -21,9 +22,15 @@ import { ScreenGallery } from './components/ScreenGallery';
 import { ScreenQuiz } from './components/ScreenQuiz';
 import { ScreenLetter } from './components/ScreenLetter';
 
+// IMPORT ANNIVERSARY COUNTER
+import { AnniversaryCounter } from './components/AnniversaryCounter';
+
 import { romanticAudio } from './utils/audio';
 
-// Target: 31 December 2026, 00:00 WIB
+// ==========================================
+// TARGET DATE: 31 DECEMBER 2026, 00:00 WIB
+// ==========================================
+
 const TARGET_DATE = new Date(
   '2026-12-31T00:00:00+07:00'
 ).getTime();
@@ -39,16 +46,10 @@ function getTimeLeft(): TimeLeft {
   const difference = Math.max(0, TARGET_DATE - Date.now());
 
   return {
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor(
-      (difference / (1000 * 60 * 60)) % 24
-    ),
-    minutes: Math.floor(
-      (difference / (1000 * 60)) % 60
-    ),
-    seconds: Math.floor(
-      (difference / 1000) % 60
-    ),
+    days: Math.floor(difference / 86400000),
+    hours: Math.floor((difference / 3600000) % 24),
+    minutes: Math.floor((difference / 60000) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
   };
 }
 
@@ -57,9 +58,7 @@ function getTimeLeft(): TimeLeft {
 // ==========================================
 
 function CountdownScreen() {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>(
-    getTimeLeft
-  );
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -81,13 +80,11 @@ function CountdownScreen() {
 
       {/* Background Decorations */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-
         <div className="absolute top-[-100px] left-[-80px] w-72 h-72 bg-pink-200/40 rounded-full blur-3xl" />
 
         <div className="absolute bottom-[-100px] right-[-80px] w-80 h-80 bg-rose-200/40 rounded-full blur-3xl" />
 
         <div className="absolute top-1/4 right-10 w-40 h-40 bg-purple-200/30 rounded-full blur-3xl" />
-
       </div>
 
       {/* Floating Hearts */}
@@ -126,7 +123,6 @@ function CountdownScreen() {
         transition={{ duration: 0.9, ease: 'easeOut' }}
         className="relative z-10 w-full max-w-xl"
       >
-
         <div className="relative bg-white/80 backdrop-blur-xl border border-rose-200/80 rounded-[2rem] shadow-[0_20px_80px_rgba(244,63,94,0.12)] px-5 py-9 sm:px-10 sm:py-12 text-center">
 
           {/* Decorative Corners */}
@@ -137,7 +133,6 @@ function CountdownScreen() {
           <div className="absolute bottom-4 left-4 w-7 h-7 border-b-2 border-l-2 border-rose-300/60 rounded-bl-xl" />
 
           <div className="absolute bottom-4 right-4 w-7 h-7 border-b-2 border-r-2 border-rose-300/60 rounded-br-xl" />
-
 
           {/* Lock Icon */}
           <motion.div
@@ -151,11 +146,8 @@ function CountdownScreen() {
             }}
             className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-rose-400 to-pink-600 flex items-center justify-center shadow-lg shadow-rose-200"
           >
-            <Heart
-              className="w-10 h-10 text-white fill-white"
-            />
+            <Heart className="w-10 h-10 text-white fill-white" />
           </motion.div>
-
 
           {/* Heading */}
           <p className="text-xs sm:text-sm uppercase tracking-[0.25em] font-bold text-rose-400 mb-3">
@@ -188,7 +180,6 @@ function CountdownScreen() {
             Janji, penantiannya akan sepadan dengan senyummu. ❤️
           </p>
 
-
           {/* Countdown Label */}
           <div className="flex items-center justify-center gap-2 mb-4 text-rose-700">
             <Clock className="w-4 h-4" />
@@ -200,10 +191,8 @@ function CountdownScreen() {
             <Sparkles className="w-4 h-4 text-amber-400" />
           </div>
 
-
           {/* Countdown Timer */}
           <div className="grid grid-cols-4 gap-2 sm:gap-3 mb-8">
-
             {countdownItems.map((item) => (
               <div
                 key={item.label}
@@ -223,21 +212,16 @@ function CountdownScreen() {
                 </p>
               </div>
             ))}
-
           </div>
-
 
           {/* Target Date */}
           <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-50 border border-rose-200 rounded-full text-rose-700 text-xs sm:text-sm font-bold">
             <Lock className="w-4 h-4" />
-
             <span>December 31, 2026 • 00:00 WIB</span>
           </div>
 
-
           {/* Bottom Message */}
           <div className="mt-8 pt-6 border-t border-rose-100">
-
             <p className="font-serif-display italic text-lg sm:text-xl text-rose-800">
               "Good things are worth waiting for."
             </p>
@@ -245,40 +229,33 @@ function CountdownScreen() {
             <p className="text-[10px] text-stone-400 uppercase tracking-widest mt-3">
               Made with love, just for you
             </p>
-
           </div>
-
         </div>
-
 
         {/* Branding */}
         <p className="text-center text-xs text-rose-400/80 font-medium mt-6 tracking-wider">
           JIAF • Forever & Always ❤️
         </p>
-
       </motion.div>
-
     </div>
   );
 }
-
 
 // ==========================================
 // MAIN APP
 // ==========================================
 
 export default function App() {
-  const [currentStep, setCurrentStep] =
-    useState<ScreenStep>('cover');
+  const [currentStep, setCurrentStep] = useState<ScreenStep>('cover');
 
-  const [cardData, setCardData] =
-    useState<CardData>(INITIAL_CARD_DATA);
+  const [cardData, setCardData] = useState<CardData>(INITIAL_CARD_DATA);
 
-  // Check countdown expiration
+  // Countdown unlock state
   const [isUnlocked, setIsUnlocked] = useState(
     () => Date.now() >= TARGET_DATE
   );
 
+  // Automatically unlock website at target time
   useEffect(() => {
     if (isUnlocked) return;
 
@@ -290,7 +267,6 @@ export default function App() {
 
     const timer = window.setInterval(checkUnlock, 1000);
 
-    // Also check when the visitor returns to the tab
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
         checkUnlock();
@@ -312,12 +288,10 @@ export default function App() {
     };
   }, [isUnlocked]);
 
-
   // Lock entire website before anniversary
   if (!isUnlocked) {
     return <CountdownScreen />;
   }
-
 
   // ==========================================
   // ORIGINAL WEBSITE
@@ -417,7 +391,6 @@ export default function App() {
     });
   };
 
-
   return (
     <div className="relative min-h-screen bg-[#fffafa] selection:bg-rose-200 selection:text-rose-900 overflow-x-hidden flex flex-col justify-between">
 
@@ -431,12 +404,9 @@ export default function App() {
       {/* Music */}
       <AudioToggle />
 
-
       {/* Progress Bar */}
       <header className="relative z-30 pt-4 pb-2 px-4 flex justify-center items-center">
-
         <div className="flex items-center gap-2 bg-white/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-rose-100 shadow-xs">
-
           {stepsList.map((step, idx) => {
             const isPassed = idx < currentStepIndex;
             const isCurrent = idx === currentStepIndex;
@@ -459,15 +429,17 @@ export default function App() {
               </div>
             );
           })}
-
         </div>
       </header>
-
 
       {/* Main Content */}
       <main className="relative z-10 flex-1 flex flex-col justify-center max-w-7xl w-full mx-auto">
 
         <AnimatePresence mode="wait">
+
+          {/* ==================================
+              COVER + ANNIVERSARY COUNTER
+          ================================== */}
 
           {currentStep === 'cover' && (
             <motion.div
@@ -479,20 +451,30 @@ export default function App() {
                 duration: 0.5,
                 ease: 'easeInOut',
               }}
+              className="w-full"
             >
               <ScreenCover
                 cardData={cardData}
                 onOpen={handleOpenCover}
               />
+
+              {/* ANNIVERSARY COUNTER APPEARS HERE */}
+              <div className="relative z-20 w-full px-4 pb-8">
+                <AnniversaryCounter
+                  recipientName={cardData.recipientName}
+                  daysTogether={cardData.daysTogether}
+                  variant="cover"
+                />
+              </div>
             </motion.div>
           )}
 
-
+          {/* QUESTION */}
           {currentStep === 'question' && (
             <motion.div
               key="question"
               initial={{ opacity: 0, y: 15, scale: 0.98 }}
-              animate={{ opacity: 1, y: 1, scale: 1 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -15, scale: 0.98 }}
               transition={{
                 duration: 0.45,
@@ -511,7 +493,7 @@ export default function App() {
             </motion.div>
           )}
 
-
+          {/* GALLERY */}
           {currentStep === 'gallery' && (
             <motion.div
               key="gallery"
@@ -537,7 +519,7 @@ export default function App() {
             </motion.div>
           )}
 
-
+          {/* QUIZ */}
           {currentStep === 'quiz' && (
             <motion.div
               key="quiz"
@@ -562,7 +544,7 @@ export default function App() {
             </motion.div>
           )}
 
-
+          {/* LETTER */}
           {currentStep === 'letter' && (
             <motion.div
               key="letter"
@@ -589,9 +571,7 @@ export default function App() {
           )}
 
         </AnimatePresence>
-
       </main>
-
 
       {/* Footer */}
       <footer className="relative z-20 py-4 text-center text-xs text-stone-400 font-medium select-none">
@@ -599,7 +579,6 @@ export default function App() {
           JIAF &bull; Made with all the love in the universe &bull; Forever &amp; Always
         </p>
       </footer>
-
     </div>
   );
 }
