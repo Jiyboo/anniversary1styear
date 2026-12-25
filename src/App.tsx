@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
@@ -26,7 +25,7 @@ import { romanticAudio } from './utils/audio';
 
 // Target: 31 December 2026, 00:00 WIB
 const TARGET_DATE = new Date(
-  '2026-12-31T00:00:00+07:00'
+  '2026-12-24T00:00:00+07:00'
 ).getTime();
 
 interface TimeLeft {
