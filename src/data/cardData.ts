@@ -106,14 +106,6 @@ export const INITIAL_CARD_DATA: CardData = {
         'Tidak terasa, sudah satu tahun kita menjalani hubungan ini. Ada banyak hal yang telah kita lewati, banyak cerita yang tercipta, dan begitu banyak kenangan yang ingin terus kusimpan. Terima kasih karena sudah menjadi bagian dari perjalanan hidupku. Hari ini bukan akhir dari cerita kita, melainkan satu bab yang berhasil kita lalui bersama dan awal dari banyak cerita lainnya.',
       photoId: 6,
     },
-    {
-      id: 7,
-      title: 'Awal dari Sebuah Pertemuan',
-      date: '20 Maret 2025',
-      description:
-        'Awalnya, aku hanya sedang menghabiskan waktu karena bosan dengan bermain Telegram. Tanpa rencana dan tanpa ekspektasi apa pun, aku bertemu denganmu. Saat itu, aku sama sekali tidak menyangka bahwa seseorang yang awalnya hanya orang asing bisa menjadi sosok yang begitu berarti dalam hidupku.',
-      photoId: 1,
-    },
   ],
 
   photos: [
