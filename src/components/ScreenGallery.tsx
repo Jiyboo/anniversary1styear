@@ -336,8 +336,15 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
     }, 350);
   };
 
-  const displayedPhotos = activeMilestoneId
-    ? localPhotos.filter((p) => p.milestoneId === activeMilestoneId)
+  // Keep the selected milestone and its photos in sync.
+  // The keyed gallery below remounts only the visual grid so CSS can animate
+  // each incoming card without changing the existing photo/edit behaviour.
+  const activeMilestone = activeMilestoneId
+    ? milestones.find((milestone) => milestone.id === activeMilestoneId) ?? null
+    : null;
+
+  const displayedPhotos = activeMilestoneId !== null
+    ? localPhotos.filter((photo) => photo.milestoneId === activeMilestoneId)
     : localPhotos;
 
   return (
@@ -422,7 +429,7 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
                 <Camera className="w-3.5 h-3.5" />
                 <span>Capture Anniversary Photo 📸</span>
               </button>
-              {activeMilestoneId && (
+              {activeMilestoneId !== null && (
                 <button
                   onClick={() => setActiveMilestoneId(null)}
                   className="text-xs font-semibold text-rose-500 hover:text-rose-700 underline cursor-pointer"
@@ -442,17 +449,25 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
                 return (
                   <button
                     key={milestone.id}
-                    onClick={() => setActiveMilestoneId(isActive ? null : milestone.id)}
-                    className="relative z-10 flex flex-col items-center text-center cursor-pointer group focus:outline-none"
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      romanticAudio.playButtonClick();
+                      setActiveMilestoneId(isActive ? null : milestone.id);
+                    }}
+                    className="relative z-10 flex flex-col items-center text-center cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-4 rounded-xl"
                   >
                     <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 border-2 ${
+                      className={`relative w-10 h-10 rounded-full flex items-center justify-center transition-[transform,background-color,box-shadow] duration-500 ease-out border-2 ${
                         isActive
-                          ? 'bg-gradient-to-br from-rose-500 to-pink-600 border-white text-white shadow-lg shadow-rose-300 scale-115 ring-2 ring-rose-400'
-                          : 'bg-white border-rose-300 text-rose-600 group-hover:border-rose-500 group-hover:scale-105 shadow-xs'
+                          ? 'bg-gradient-to-br from-rose-500 to-pink-600 border-white text-white shadow-lg shadow-rose-300 scale-110 ring-4 ring-rose-200'
+                          : 'bg-white border-rose-300 text-rose-600 group-hover:border-rose-500 group-hover:scale-110 shadow-xs'
                       }`}
                     >
                       <span className="text-xs font-bold">{milestone.id}</span>
+                      {isActive && (
+                        <span className="absolute inset-[-7px] rounded-full border border-rose-300/70 gallery-active-pulse" />
+                      )}
                     </div>
 
                     <span
@@ -471,9 +486,20 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
             </div>
           </div>
 
-          {activeMilestoneId && (
-            <div className="mt-4 pt-3 border-t border-rose-100 text-xs sm:text-sm text-stone-700 text-center font-medium bg-rose-50/50 rounded-xl p-2.5">
-              ✨ <span className="font-semibold text-rose-600">{milestones.find((m) => m.id === activeMilestoneId)?.title},</span> {milestones.find((m) => m.id === activeMilestoneId)?.description}
+          {activeMilestone && (
+            <div
+              key={activeMilestone.id}
+              className="gallery-milestone-caption mt-4 pt-3 border-t border-rose-100 text-xs sm:text-sm text-stone-700 text-center font-medium bg-rose-50/60 rounded-xl p-3"
+              aria-live="polite"
+            >
+              <span className="inline-flex items-center justify-center gap-1.5 mb-1 text-rose-600 font-bold">
+                <Sparkles className="w-3.5 h-3.5" />
+                {activeMilestone.title}
+              </span>
+              <p>{activeMilestone.description}</p>
+              <p className="mt-1 text-[11px] text-rose-400">
+                {displayedPhotos.length} foto kenangan dalam momen ini
+              </p>
             </div>
           )}
         </div>
@@ -498,8 +524,13 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 items-start">
-          {displayedPhotos.map((photo) => {
+        <div
+          key={activeMilestoneId ?? 'all-memories'}
+          className="gallery-photo-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12 items-start"
+          aria-live="polite"
+          aria-busy="false"
+        >
+          {displayedPhotos.length > 0 ? displayedPhotos.map((photo, photoIndex) => {
             const rotationDegree = photo.rotation || 0;
             const photoFilterCss = PHOTO_FILTERS.find((f) => f.id === photo.filter)?.cssFilter || 'none';
             const activeFilterInfo = PHOTO_FILTERS.find((f) => f.id === photo.filter && f.id !== 'none');
@@ -508,7 +539,7 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
 
             return (
               <div
-                key={photo.id}
+                key={`${activeMilestoneId ?? 'all'}-${photo.id}`}
                 onClick={() => {
                   if (isThisPhotoEditing) return;
                   if (isEditMode) {
@@ -520,8 +551,9 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
                 }}
                 style={{
                   transform: isThisPhotoEditing ? 'none' : `rotate(${rotationDegree}deg)`,
+                  animationDelay: `${Math.min(photoIndex * 85, 510)}ms`,
                 }}
-                className={`group relative bg-white p-3.5 pb-5 rounded-lg shadow-md hover:shadow-2xl border transition-all duration-300 flex flex-col ${
+                className={`gallery-photo-enter group relative bg-white p-3.5 pb-5 rounded-lg shadow-md hover:shadow-2xl border transition-all duration-300 flex flex-col ${
                   isThisPhotoEditing
                     ? 'border-rose-400 ring-2 ring-rose-300 scale-[1.02] z-20 shadow-xl'
                     : isEditMode
@@ -675,9 +707,28 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
                 </div>
               </div>
             );
-          })}
+          }) : (
+            <div className="gallery-empty-state col-span-full flex flex-col items-center justify-center rounded-2xl border border-dashed border-rose-200 bg-white/70 px-6 py-12 text-center">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-rose-50 text-rose-400">
+                <Camera className="h-7 w-7" />
+              </div>
+              <h3 className="font-serif-display text-lg font-bold text-stone-700">
+                Belum ada foto di momen ini
+              </h3>
+              <p className="mt-1 max-w-sm text-sm leading-relaxed text-stone-500">
+                Momen ini tetap menjadi bagian dari cerita kita. Foto kenangannya bisa ditambahkan kapan saja.
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveMilestoneId(null)}
+                className="mt-4 rounded-full border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-600 shadow-sm transition-all hover:-translate-y-0.5 hover:bg-rose-50 hover:shadow-md"
+              >
+                Lihat semua kenangan
+              </button>
+            </div>
+          )}
 
-          <div
+          {activeMilestoneId === null && <div
             id="gallery-selfie-card"
             onClick={() => {
               romanticAudio.playButtonClick();
@@ -698,7 +749,7 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               Open Camera &amp; Snap
             </span>
-          </div>
+          </div>}
         </div>
 
         <div className="flex flex-col items-center justify-center text-center mb-8 px-4">
@@ -949,6 +1000,58 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
         onClose={() => setIsCameraModalOpen(false)}
         onAddSelfie={onAddPhoto}
       />
+
+      <style>{`
+        @keyframes galleryPhotoEnter {
+          from {
+            opacity: 0;
+            translate: 0 24px;
+            scale: 0.965;
+            filter: blur(3px);
+          }
+          to {
+            opacity: 1;
+            translate: 0 0;
+            scale: 1;
+            filter: blur(0);
+          }
+        }
+
+        @keyframes galleryCaptionEnter {
+          from { opacity: 0; translate: 0 8px; }
+          to { opacity: 1; translate: 0 0; }
+        }
+
+        @keyframes galleryActivePulse {
+          0%, 100% { transform: scale(1); opacity: 0.65; }
+          50% { transform: scale(1.12); opacity: 0.15; }
+        }
+
+        .gallery-photo-enter {
+          animation: galleryPhotoEnter 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          will-change: opacity, translate, scale;
+        }
+
+        .gallery-milestone-caption {
+          animation: galleryCaptionEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .gallery-active-pulse {
+          animation: galleryActivePulse 1.8s ease-in-out infinite;
+          pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .gallery-photo-enter,
+          .gallery-milestone-caption,
+          .gallery-active-pulse {
+            animation: none !important;
+            filter: none !important;
+            translate: none !important;
+            scale: none !important;
+          }
+        }
+      `}</style>
 
       <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
         {floatingHearts.map((heart) => (
