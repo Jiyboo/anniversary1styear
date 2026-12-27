@@ -455,7 +455,7 @@ export async function generateCollageBlob(
   ctx.fillStyle = '#78716c';
   ctx.font = '500 18px "Plus Jakarta Sans", system-ui, sans-serif';
   ctx.fillText(
-    'Claire & Ethan • 365 Days and a Lifetime More to Go 💕',
+    'Afsal & Mujianti • 365 Days and a Lifetime More to Go 💕',
     canvasWidth / 2,
     canvasHeight - 40
   );
