@@ -64,6 +64,28 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
     setLocalPhotos(photos);
   }, [photos]);
 
+  // Keep the page behind the lightbox from scrolling; the modal itself remains scrollable.
+  useEffect(() => {
+    if (!selectedPhoto) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedPhoto(null);
+        setIsModalEditingCaption(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [selectedPhoto]);
+
   const handleImageLoad = (photoId: number, e: React.SyntheticEvent<HTMLImageElement>) => {
     const { naturalWidth, naturalHeight } = e.currentTarget;
     if (!naturalWidth || !naturalHeight) return;
@@ -834,16 +856,20 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
 
       {selectedPhoto && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-start sm:items-center justify-center overflow-y-auto overscroll-contain touch-pan-y p-3 sm:p-6 bg-black/65 backdrop-blur-md animate-fade-in"
           onClick={() => setSelectedPhoto(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white p-4 sm:p-6 pb-6 rounded-2xl shadow-2xl max-w-lg w-full border border-stone-200 animate-in zoom-in-95 duration-200"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Detail foto kenangan"
+            className="relative my-auto flex flex-col bg-white p-4 sm:p-6 pb-6 rounded-2xl shadow-2xl max-w-lg w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain border border-stone-200 animate-in zoom-in-95 duration-200"
           >
             <button
               onClick={() => setSelectedPhoto(null)}
-              className="absolute top-3 right-3 p-1.5 rounded-full bg-stone-100 text-stone-600 hover:bg-rose-100 hover:text-rose-600 transition-colors z-10 cursor-pointer"
+              aria-label="Tutup foto"
+              className="sticky top-0 z-20 self-end -mr-1 -mt-1 mb-1 flex p-1.5 rounded-full bg-stone-100/95 text-stone-600 hover:bg-rose-100 hover:text-rose-600 transition-colors cursor-pointer shadow-sm"
             >
               <X className="w-5 h-5" />
             </button>
@@ -851,19 +877,17 @@ export const ScreenGallery: React.FC<ScreenGalleryProps> = ({
             <div
               onClick={triggerIntenseConfettiRain}
               title="Tap photo to rain confetti!"
-              style={{
-                aspectRatio: String(photoAspectRatios[selectedPhoto.id] ?? DEFAULT_ASPECT_RATIO),
-              }}
-              className="relative max-h-[65vh] w-full rounded-xl overflow-hidden mb-3 bg-stone-100 shadow-inner cursor-pointer group mx-auto"
+              className="relative flex h-[min(52dvh,520px)] min-h-[180px] w-full items-center justify-center rounded-xl overflow-hidden mb-3 bg-stone-100 shadow-inner cursor-pointer group mx-auto"
             >
               <img
                 src={selectedPhoto.imageUrl}
                 alt={selectedPhoto.caption}
                 onLoad={(e) => handleImageLoad(selectedPhoto.id, e)}
+                draggable={false}
                 style={{
                   filter: PHOTO_FILTERS.find((f) => f.id === selectedPhoto.filter)?.cssFilter || 'none',
                 }}
-                className="w-full h-full object-cover transition-all duration-300"
+                className="block max-h-full max-w-full h-full w-full object-contain transition-all duration-300"
               />
               <div className="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-xs text-white text-xs font-semibold flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
