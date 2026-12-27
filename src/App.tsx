@@ -754,9 +754,9 @@ export default function App() {
       {/* FOOTER */}
       <footer className="relative z-20 py-4 text-center text-xs text-stone-400 font-medium select-none">
         <p>
-          JIAF &bull; Made with all the love in the universe &bull; Forever &amp; Always
-        </p>
-      </footer>
-    </div>
+  JIAF • Dibuat dengan seluruh cinta di alam semesta • Selamanya ❤️
+</p>
+</footer>
+</div>
   );
 }
