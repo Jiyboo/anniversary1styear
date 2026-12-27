@@ -43,8 +43,8 @@ export interface PaperTheme {
 export const PAPER_THEMES: PaperTheme[] = [
   {
     id: 'parchment',
-    name: 'Classic Parchment',
-    subtitle: 'Antique gold & vintage crest',
+    name: 'Perkamen Klasik',
+    subtitle: 'Emas antik dan ornamen klasik',
     bgClass: 'bg-[#faf3e8]',
     borderClass:
       'border-2 border-[#d4af37]/60 shadow-[0_10px_35px_rgba(180,83,9,0.12)]',
@@ -58,8 +58,8 @@ export const PAPER_THEMES: PaperTheme[] = [
   },
   {
     id: 'floral',
-    name: 'Floral Vellum',
-    subtitle: 'Blush rose & delicate botanicals',
+    name: 'Kertas Floral',
+    subtitle: 'Merah muda dan ornamen bunga',
     bgClass: 'bg-[#fff1f2]',
     borderClass:
       'border-2 border-rose-300/80 shadow-[0_10px_35px_rgba(244,63,94,0.14)]',
@@ -73,8 +73,8 @@ export const PAPER_THEMES: PaperTheme[] = [
   },
   {
     id: 'minimal',
-    name: 'Modern Minimal',
-    subtitle: 'Clean ivory linen & sleek serif',
+    name: 'Minimalis Modern',
+    subtitle: 'Warna gading dan huruf elegan',
     bgClass: 'bg-[#fafaf9]',
     borderClass:
       'border-2 border-stone-300/80 shadow-[0_10px_35px_rgba(0,0,0,0.07)]',
@@ -88,8 +88,8 @@ export const PAPER_THEMES: PaperTheme[] = [
   },
   {
     id: 'midnight',
-    name: 'Celestial Midnight',
-    subtitle: 'Starlight navy & gold foil',
+    name: 'Malam Berbintang',
+    subtitle: 'Biru malam dan aksen keemasan',
     bgClass: 'bg-[#0f172a]',
     borderClass:
       'border-2 border-amber-400/50 shadow-[0_10px_35px_rgba(15,23,42,0.4)]',
@@ -122,7 +122,7 @@ export const FONT_CHOICES: FontChoice[] = [
   {
     id: 'dancing-script',
     name: 'Dancing Script',
-    category: 'Romantic Cursive',
+    category: 'Tulisan Romantis',
     fontFamily: '"Dancing Script", cursive',
     bodyStyle: '',
     fontSize: '26px',
@@ -132,7 +132,7 @@ export const FONT_CHOICES: FontChoice[] = [
   {
     id: 'shadows-into-light',
     name: 'Shadows Into Light',
-    category: 'Playful Note',
+    category: 'Catatan Manis',
     fontFamily: '"Shadows Into Light", cursive',
     bodyStyle: '',
     fontSize: '23px',
@@ -142,7 +142,7 @@ export const FONT_CHOICES: FontChoice[] = [
   {
     id: 'caveat',
     name: 'Caveat',
-    category: 'Warm Journal',
+    category: 'Jurnal Hangat',
     fontFamily: '"Caveat", cursive',
     bodyStyle: '',
     fontSize: '29px',
@@ -152,7 +152,7 @@ export const FONT_CHOICES: FontChoice[] = [
   {
     id: 'playfair',
     name: 'Playfair Display',
-    category: 'Editorial Serif',
+    category: 'Serif Elegan',
     fontFamily: '"Playfair Display", serif',
     bodyStyle: '',
     fontSize: '18px',
@@ -162,7 +162,7 @@ export const FONT_CHOICES: FontChoice[] = [
   {
     id: 'garamond',
     name: 'Cormorant Garamond',
-    category: 'Poetic Garamond',
+    category: 'Garamond Puitis',
     fontFamily: '"Cormorant Garamond", serif',
     bodyStyle: '',
     fontSize: '22px',
@@ -172,7 +172,7 @@ export const FONT_CHOICES: FontChoice[] = [
   {
     id: 'great-vibes',
     name: 'Great Vibes',
-    category: 'Formal Calligraphy',
+    category: 'Kaligrafi Formal',
     fontFamily: '"Great Vibes", cursive',
     bodyStyle: '',
     fontSize: '29px',
@@ -232,7 +232,7 @@ export const DownloadLetterModal: React.FC<
   letterBirthdayBlessingTitle,
   letterBirthdayBlessingSubtitle,
 
-  letterSignOffLabel = 'Forever and always yours,',
+  letterSignOffLabel = 'Dengan cinta yang selalu kujaga,',
 
   currentPaperTheme,
   currentFontStyle,
@@ -325,7 +325,7 @@ export const DownloadLetterModal: React.FC<
   const ensureFontLoaded = async () => {
     if (!document.fonts) {
       throw new Error(
-        'Browser does not support the Font Loading API.'
+        'Peramban tidak mendukung pemuatan jenis huruf.'
       );
     }
 
@@ -340,7 +340,7 @@ export const DownloadLetterModal: React.FC<
     // Verify that the browser recognizes the selected font.
     if (!document.fonts.check(fontFace)) {
       throw new Error(
-        `Font ${currentFont.name} could not be loaded.`
+        `Jenis huruf ${currentFont.name} tidak dapat dimuat.`
       );
     }
   };
@@ -372,11 +372,14 @@ export const DownloadLetterModal: React.FC<
       });
 
       // 3. Calculate the complete content dimensions.
+      // Ambil tinggi seluruh isi, bukan hanya tinggi area yang sedang terlihat.
+      // Tambahan beberapa piksel mencegah baris terakhir terpotong saat dirender.
       const exportHeight = Math.ceil(
         Math.max(
           element.scrollHeight,
+          element.offsetHeight,
           element.getBoundingClientRect().height
-        )
+        ) + 12
       );
 
       // 4. Embed the actual font files into the PNG.
@@ -384,7 +387,7 @@ export const DownloadLetterModal: React.FC<
 
       if (!fontEmbedCSS) {
         console.warn(
-          'Font embedding CSS is empty. Check your Google Fonts configuration.'
+          'Gaya huruf belum berhasil disematkan. Periksa konfigurasi Google Fonts.'
         );
       }
 
@@ -411,7 +414,6 @@ export const DownloadLetterModal: React.FC<
           maxWidth: `${EXPORT_WIDTH}px`,
 
           height: `${exportHeight}px`,
-          minHeight: `${exportHeight}px`,
 
           margin: '0',
           padding: '40px',
@@ -422,6 +424,9 @@ export const DownloadLetterModal: React.FC<
           borderRadius: '16px',
 
           overflow: 'visible',
+          maxHeight: 'none',
+          minHeight: `${exportHeight}px`,
+          display: 'block',
 
           fontFamily: currentFont.fontFamily,
         },
@@ -437,7 +442,7 @@ export const DownloadLetterModal: React.FC<
 
       link.href = dataUrl;
 
-      link.download = `JIAF-Letter-${safeName || 'Keepsake'}.png`;
+      link.download = `JIAF-Surat-${safeName || 'Kenangan'}.png`;
 
       document.body.appendChild(link);
       link.click();
@@ -447,7 +452,7 @@ export const DownloadLetterModal: React.FC<
       romanticAudio.playConfettiPop();
 
       setDownloadSuccess(
-        'Your letter has been successfully saved in HD quality!'
+        'Surat berhasil disimpan dengan kualitas tinggi!'
       );
 
       window.setTimeout(() => {
@@ -456,17 +461,17 @@ export const DownloadLetterModal: React.FC<
 
     } catch (error) {
       console.error(
-        'Failed to generate letter PNG:',
+        'Gagal membuat gambar surat:',
         error
       );
 
       const errorMessage =
         error instanceof Error
           ? error.message
-          : 'Unknown error occurred.';
+          : 'Terjadi kesalahan yang tidak diketahui.';
 
       setDownloadError(
-        `Failed to generate image: ${errorMessage}`
+        `Gagal membuat gambar: ${errorMessage}`
       );
 
     } finally {
@@ -492,7 +497,7 @@ export const DownloadLetterModal: React.FC<
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/70 backdrop-blur-md overflow-y-auto animate-fade-in">
 
-      <div className="relative bg-white rounded-3xl p-4 sm:p-7 max-w-4xl w-full shadow-2xl border border-rose-100 flex flex-col my-auto max-h-[94vh] overflow-hidden">
+      <div className="relative bg-white rounded-3xl p-4 sm:p-7 max-w-4xl w-full shadow-2xl border border-rose-100 flex flex-col my-auto h-[94vh] max-h-[94vh] overflow-hidden">
 
         {/* =================================================
             HEADER
@@ -508,11 +513,11 @@ export const DownloadLetterModal: React.FC<
 
             <div>
               <h3 className="font-serif-display text-lg sm:text-xl font-bold text-stone-800">
-                Letter Keepsake Studio 💌
+                Studio Surat Kenangan 💌
               </h3>
 
               <p className="text-xs text-stone-500">
-                Customize your stationery and typography, then download your letter in HD.
+                Atur tampilan kertas dan jenis tulisan, lalu simpan suratmu dalam kualitas tinggi.
               </p>
             </div>
 
@@ -540,7 +545,7 @@ export const DownloadLetterModal: React.FC<
 
             <label className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5 flex items-center gap-1.5">
               <Palette className="w-3.5 h-3.5 text-rose-500" />
-              <span>1. Stationery Paper Style</span>
+              <span>1. Gaya Kertas Surat</span>
             </label>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -586,7 +591,7 @@ export const DownloadLetterModal: React.FC<
 
             <label className="text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5 flex items-center gap-1.5">
               <Type className="w-3.5 h-3.5 text-rose-500" />
-              <span>2. Typography &amp; Calligraphy</span>
+              <span>2. Jenis dan Gaya Tulisan</span>
             </label>
 
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
@@ -654,13 +659,13 @@ export const DownloadLetterModal: React.FC<
             />
 
             <span className="font-semibold text-stone-700">
-              Include Embossed Wax Seal Stamp
+              Sertakan Segel Lilin
             </span>
 
           </label>
 
           <span className="text-[11px] text-stone-400 italic hidden sm:inline">
-            Export uses embedded typography
+            Jenis tulisan disematkan saat diunduh
           </span>
 
         </div>
@@ -669,7 +674,7 @@ export const DownloadLetterModal: React.FC<
             LIVE PREVIEW
         ================================================= */}
 
-        <div className="flex-1 overflow-auto p-2 sm:p-4 bg-stone-100 rounded-2xl border border-stone-200/80 mb-3 shadow-inner">
+        <div className="flex-1 min-h-0 overflow-auto p-2 sm:p-4 bg-stone-100 rounded-2xl border border-stone-200/80 mb-3 shadow-inner">
 
           <div
             className="mx-auto"
@@ -727,7 +732,7 @@ export const DownloadLetterModal: React.FC<
                 <p
                   className={`text-xs sm:text-sm uppercase tracking-widest mt-1 opacity-75 ${currentPaper.accentClass}`}
                 >
-                  JIAF anniversary letter
+                  Surat Anniversary JIAF
                 </p>
 
               </div>
@@ -742,7 +747,7 @@ export const DownloadLetterModal: React.FC<
                 }}
               >
                 {letterGreeting ||
-                  `Dearest ${recipientName},`}
+                  `Untuk ${recipientName} tersayang,`}
               </div>
 
               {/* LETTER BODY */}
@@ -790,7 +795,7 @@ export const DownloadLetterModal: React.FC<
                 >
                   {letterAnniversaryBlessingTitle ||
                     letterBirthdayBlessingTitle ||
-                    `Happy 1st Anniversary, ${recipientName}! 🥂✨`}
+                    `Selamat Anniversary Pertama, ${recipientName}! 🥂✨`}
                 </p>
 
                 <p
@@ -804,7 +809,7 @@ export const DownloadLetterModal: React.FC<
                 >
                   {letterAnniversaryBlessingSubtitle ||
                     letterBirthdayBlessingSubtitle ||
-                    "Here's to 365 days of loving you, and all the years yet to come."}
+                    "Untuk 365 hari penuh cinta, dan tahun-tahun indah yang masih menanti kita."}
                 </p>
 
               </div>
@@ -843,7 +848,7 @@ export const DownloadLetterModal: React.FC<
                     <Heart className="w-5 h-5 fill-current" />
 
                     <span className="text-[8px] uppercase tracking-widest font-bold mt-0.5">
-                      Forever
+                      Selamanya
                     </span>
                   </div>
                 )}
@@ -853,7 +858,7 @@ export const DownloadLetterModal: React.FC<
               {/* FOOTER */}
 
               <div className="text-center mt-8 pt-3 border-t border-stone-400/20 text-[10px] opacity-60">
-                Cherished with JIAF &bull; Written with all my love
+                Kenangan JIAF • Ditulis dengan sepenuh hati
               </div>
 
             </div>
@@ -884,7 +889,7 @@ export const DownloadLetterModal: React.FC<
               </span>
             ) : (
               <span>
-                High-resolution PNG • Embedded font • 720px paper
+                PNG resolusi tinggi • Jenis tulisan disematkan • Lebar kertas 720 px
               </span>
             )}
 
@@ -907,7 +912,7 @@ export const DownloadLetterModal: React.FC<
                   <Loader2 className="w-4 h-4 animate-spin text-white" />
 
                   <span>
-                    Preparing HD Letter...
+                    Sedang menyiapkan surat...
                   </span>
                 </>
               ) : (
@@ -915,7 +920,7 @@ export const DownloadLetterModal: React.FC<
                   <Download className="w-4 h-4 text-white" />
 
                   <span>
-                    Download Letter as Image (PNG) 💌
+                    Unduh Surat sebagai Gambar (PNG) 💌
                   </span>
                 </>
               )}
