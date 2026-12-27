@@ -31,7 +31,7 @@ import { romanticAudio } from './utils/audio';
 // ==========================================
 
 const TARGET_DATE = new Date(
-  '2026-12-31T00:00:00+07:00'
+  '2026-12-31T01:00:00+07:00'
 ).getTime();
 
 interface TimeLeft {
@@ -397,7 +397,7 @@ function CountdownScreen() {
           {/* TARGET DATE */}
           <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-rose-50 border border-rose-200 rounded-full text-rose-700 text-xs sm:text-sm font-bold">
             <Lock className="w-4 h-4" />
-            <span>December 31, 2026 • 00:00 WIB</span>
+            <span>December 31, 2026 • 01:00 WIB</span>
           </div>
 
           {/* BOTTOM MESSAGE */}
