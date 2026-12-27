@@ -751,12 +751,12 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* FOOTER */}
-      <footer className="relative z-20 py-4 text-center text-xs text-stone-400 font-medium select-none">
-        <p>
-  JIAF • Dibuat dengan seluruh cinta di alam semesta • Selamanya ❤️
-</p>
+{/* FOOTER */}
+<footer className="relative z-0 py-4 text-center text-xs text-stone-400 font-medium select-none">
+  <p>
+    JIAF &bull; Made with all the love in the universe &bull; Forever &amp; Always ❤️
+  </p>
 </footer>
-</div>
+    </div>
   );
 }
