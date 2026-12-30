@@ -31,11 +31,7 @@ import { romanticAudio } from './utils/audio';
 // ==========================================
 
 const TARGET_DATE = new Date(
-<<<<<<< HEAD
-  '2026-12-26T00:45:00+07:00'
-=======
-  '2026-12-26T00:41:00+07:00'
->>>>>>> origin/dev
+  '2026-12-26T00:00:00+07:00'
 ).getTime();
 
 interface TimeLeft {
