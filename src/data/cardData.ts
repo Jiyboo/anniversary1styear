@@ -235,7 +235,7 @@ export const INITIAL_CARD_DATA: CardData = {
       ],
       correctIndex: 3,
       correctExplanation:
-        'Benar, sayang! Americano dan Matcha. Aku masih ingat ekspresimu saat pertama kali mencoba Americano. Hal-hal kecil seperti itu ternyata bisa menjadi kenangan yang begitu melekat di pikiranku.',
+        'Benar, sayang! Americano dan Yogurt. Aku masih ingat ekspresimu saat pertama kali mencoba Americano. Hal-hal kecil seperti itu ternyata bisa menjadi kenangan yang begitu melekat di pikiranku.',
       wrongExplanation:
         'Hehehe, coba ingat kembali minuman yang kita pesan saat itu. Ada Americano dan satu minuman favoritmu.',
       emoji: '☕',
