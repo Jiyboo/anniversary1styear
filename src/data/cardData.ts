@@ -231,7 +231,7 @@ export const INITIAL_CARD_DATA: CardData = {
         'Americano & Jus Mangga',
         'Susu & Matcha',
         'Jus Mangga & Jus Alpukat',
-        'Americano & Matcha',
+        'Americano & yogurt',
       ],
       correctIndex: 3,
       correctExplanation:
